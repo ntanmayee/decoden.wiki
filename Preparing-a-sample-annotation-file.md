@@ -1,12 +1,16 @@
-## Input data
+Create a skeleton annotation file using the command `decoden create_csv`:
 
+## Options
 
-Running decoden requires three inputs:
-- The *.bam* or *.bed* files for your ChIP-seq experiments
-- A file with the annotations for the ChIP-seq experiments files in *.csv* format
-- (Optional) a *.bed* file with the blacklisted regions to exclude for the target genome alignment
+### --out_dir/-o
+Path to directory where all output files will be written [Default: current working directory]
 
-The annotations .csv must contain the following columns:
+### --sample_label/-sl
+Flag to add the optional column `sample_label`
+
+## Details
+
+The sample annotation file must contain the following columns:
 
 | Column | Description |
 |---|---|
@@ -28,11 +32,3 @@ An example of a suitable annotation .csv is as follows:
 |h3k4me3/ENCFF779XRN_chr21.bam |h3k4me3 |0         |2        |transverse colon|MySample2_H3K4me3 |
 |h3k27me3/ENCFF623DRR_chr21.bam|h3k27me3|0         |1        |transverse colon|MySample3_H3K27me3|
 |h3k27me3/ENCFF228ABC_chr21.bam|h3k27me3|0         |2        |transverse colon|MySample3_H3K27me3|
-
-
-A skeleton file for the sample annotation, which can then be edited, can be generated using the command `decoden create_csv`:
-
-```sh
-# Create an annotation csv with the correct structure
-decoden create_csv --sample_label
-```

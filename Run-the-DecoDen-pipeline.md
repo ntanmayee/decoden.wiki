@@ -1,9 +1,8 @@
 The main function of DecoDen is `decoden run` which runs all steps of the pipeline. To get a conceptual overview, [see here](https://github.com/ntanmayee/decoden/wiki/Overview-of-DecoDen).
 
-## Options
-### `consolidate/replicates`
-DecoDen can be run in two modes - peak consolidation or for each replicate.
+All additional options are listed here. You can also see this by typing `decoden run -h`. 
 
+## Options
 ### `--input_csv/-i`
 Path to CSV file with information about  experimental conditions. Must contain `filepath`, `exp_name` and `is_control` columns.  Control/input should be the first condition. Input files can be in BED/BAM format.
 
@@ -15,6 +14,9 @@ Number of parallel jobs for preprocessing. [default: 1]
 
 ### `--out_dir/-o`
 Path to directory where all output files will be written 
+
+### `--genome_size/-gs`
+Size of genome. Give an integer value. Alternatively, `hs` for Homo sapien and `mm` for Mus musculus are also supported.
 
 ### `--blacklist_file/-bl`
 Path to blacklist file. Make sure to use the blacklist that is appropriate for the genome assembly/organism.
